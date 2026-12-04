@@ -21,6 +21,5 @@ Uncaught ReferenceError: Cannot access 'isPass' before initialization
  ## Sorting and then undo the change 
  ## Validation about why anchors matter
 
-under ## Sorting and then undo the change 
-## Validation about why anchors matter
+## Storage and security to notes.md answering: (1) Why did the hostile record not appear? (2) Which two defences protected you: validating on load, and textContent? (3) Why is validating on the client alone never enough?
 
