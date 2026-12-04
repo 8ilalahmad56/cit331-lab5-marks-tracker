@@ -78,34 +78,41 @@ for (const [courseCode, list] of Object.entries(groups)) {
  
 const courses = [...new Set(sampleData.map(r => r.course))];
 show("Q4 unique courses", courses);
+
+// ---------- R. Four challenges ----------
+
 // R1. Total marks obtained in all Lab records
-show("R1 lab marks",
-    records
-        .filter(r => r.type === "Lab")
-        .reduce((total, r) => total + r.marks, 0)
-);
+const labMarks = sampleData
+  .filter(r => r.type === "Lab")
+  .reduce((sum, r) => sum + r.obtained, 0);
+
+show("R1 lab marks", labMarks);
+
 
 // R2. Midterm records with 60% or more, highest percentage first
-show("R2",
-    records
-        .filter(r => r.type === "Midterm" && r.percentage >= 60)
-        .sort((a, b) => b.percentage - a.percentage)
-        .map(r => `${r.label} ${r.percentage}%`)
-);
+const midtermLabels = sampleData
+  .filter(r => r.type === "Midterm" && pct(r) >= 60)
+  .sort((a, b) => pct(b) - pct(a))
+  .map(r => `${r.course} Midterm ${pct(r)}%`);
+
+show("R2", midtermLabels);
+
 
 // R3. Average percentage of all Quiz records, rounded
-show("R3",
-    Math.round(
-        records
-            .filter(r => r.type === "Quiz")
-            .reduce((total, r, i, arr) => total + r.percentage / arr.length, 0)
-    )
+const quizzes = sampleData
+  .filter(r => r.type === "Quiz")
+  .map(pct);
+
+const quizAverage = Math.round(
+  quizzes.reduce((sum, p) => sum + p, 0) / quizzes.length
 );
 
+show("R3", quizAverage);
+
+
 // R4. ID of the record with the lowest percentage
-show("R4",
-    records
-        .reduce((lowest, r) =>
-            r.percentage < lowest.percentage ? r : lowest
-        ).id
+const lowest = sampleData.reduce((low, r) =>
+  pct(r) < pct(low) ? r : low
 );
+
+show("R4", lowest.id);
