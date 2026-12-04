@@ -18,3 +18,4 @@ Uncaught ReferenceError: Cannot access 'isPass' before initialization
 4. Which error name did JSON.parse produce for single-quoted text?
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
 under ## Sorting and then undo the change 
+## Validation about why anchors matter
